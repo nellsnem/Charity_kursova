@@ -1,0 +1,6 @@
+@CharityUnityAPI_HostAddress = http://localhost:5139
+
+GET {{CharityUnityAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

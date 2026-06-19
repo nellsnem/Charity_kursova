@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БО "Єдність" — Створення проєкту</title>
+    <link rel="stylesheet" href="css/style-create.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">БО "Єдність"</a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Головна</a>
+                <a href="projects.html">Усі проєкти</a>
+                <a href="profile.html">Мій кабінет</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="create-container">
+        <div class="back-action">
+            <a href="projects.html" class="btn-back">← Назад</a>
+        </div>
+
+        <section class="form-card">
+            <div class="form-header">
+                <h2>Реєстрація нового благодійного проєкту</h2>
+                <p>Заповніть усі обов'язкові поля. Після відправки проєкт отримає статус <span class="status-highlight">"На модерації"</span>.</p>
+            </div>
+
+            <form class="project-form" onsubmit="event.preventDefault();">
+                
+                <div class="form-group">
+                    <label for="proj-title">Назва благодійного проєкту / збору <span class="required">*</span></label>
+                    <input type="text" id="proj-title" placeholder="Наприклад: Збір на дрони для А4321" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="proj-desc">Детальний опис збору коштiв <span class="required">*</span></label>
+                    <textarea id="proj-desc" rows="4" placeholder="Детально опишіть, на що саме збираються кошти..." required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="proj-budget">Цільовий бюджет збору (грн) <span class="required">*</span></label>
+                        <input type="number" id="proj-budget" min="100" placeholder="Мінімум 100 грн" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="proj-passport">Паспортні дані організатора збору <span class="required">*</span></label>
+                        <input type="text" id="proj-passport" placeholder="Приклад: СВ123456 або 9 цифр картки" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="proj-start">Дата початку збору <span class="required">*</span></label>
+                        <input type="date" id="proj-start" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="proj-end">Дата завершення збору <span class="required">*</span></label>
+                        <input type="date" id="proj-end" required>
+                    </div>
+                </div>
+
+                <div style="background: #fafafa; border: 1px solid #ccc; padding: 20px; border-radius: 8px; margin: 10px 0;">
+                    <label style="font-weight: bold; color: #000; display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                        <input type="checkbox" id="has-event-checkbox" style="width:18px; height:18px; cursor:pointer;"> 
+                        Додати офлайн волонтерську подію / захід для цього проєкту
+                    </label>
+
+                    <div id="event-fields-block" style="display: none; flex-direction: column; gap: 15px; margin-top: 20px; border-top: 1px dashed #ccc; padding-top: 15px;">
+                        <div class="form-group">
+                            <label for="event-desc">Що робитимуть волонтери на заході?</label>
+                            <input type="text" id="event-desc" placeholder="Наприклад: Фасування аптечок, поїздка до дитячого будинку">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="event-date">Дата проведення заходу</label>
+                                <input type="date" id="event-date">
+                            </div>
+                            <div class="form-group">
+                                <label for="event-seats">Максимум місць для запису</label>
+                                <input type="number" id="event-seats" min="1" placeholder="Наприклад: 15">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-location">Локація / Місце збору волонтерів</label>
+                            <input type="text" id="event-location" placeholder="Наприклад: м. Черкаси, вул. Смілянська 44">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="proj-docs">Офіційні підтверджуючі документи <span class="required">*</span></label>
+                    <div class="file-upload-wrapper">
+                        <input type="file" id="proj-docs" accept="image/*,application/pdf" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <a href="projects.html" class="btn-cancel">Скасувати</a>
+                    <button type="button" id="btn-project-submit" class="btn-submit">Надіслати на модерацію</button>
+                </div>
+                
+                <p id="project-error" style="color: red; font-size: 14px; font-weight: bold; text-align: center; margin-top: 15px; background: #ffe6e6; border: 1px solid red; padding: 10px; border-radius: 4px; display: none;"></p>
+            </form>
+        </section>
+    </main>
+
+<script>
+    document.getElementById('has-event-checkbox').addEventListener('change', function(e) {
+        document.getElementById('event-fields-block').style.display = e.target.checked ? 'flex' : 'none';
+    });
+
+    document.getElementById('btn-project-submit').addEventListener('click', async function(e) {
+        e.preventDefault();
+        const currentUserId = localStorage.getItem('userId');
+        const errorText = document.getElementById('project-error');
+        errorText.innerText = "";
+        errorText.style.display = "none";
+
+        if (!currentUserId) {
+            alert("Помилка доступу! Спочатку увійдіть.");
+            window.location.href = 'auth.html';
+            return;
+        }
+
+        const title = document.getElementById('proj-title').value.trim();
+        const desc = document.getElementById('proj-desc').value.trim();
+        const budget = document.getElementById('proj-budget').value;
+        const passport = document.getElementById('proj-passport').value.trim();
+        const start = document.getElementById('proj-start').value;
+        const end = document.getElementById('proj-end').value;
+        const fileInput = document.getElementById('proj-docs');
+        const hasEventChecked = document.getElementById('has-event-checkbox').checked;
+        const fileName = fileInput.files.length > 0 ? fileInput.files[0].name : "";
+
+        if (!title || !desc || !budget || !passport || !start || !end || !fileName) {
+            errorText.innerText = "Будь ласка, заповніть усі обов'язкові поля проєкту та оберіть файл!";
+            errorText.style.display = "block";
+            return;
+        }
+
+        if (parseFloat(budget) < 100) {
+            errorText.innerText = "Цільовий бюджет збору не може бути меншим за 100 грн!";
+            errorText.style.display = "block";
+            return;
+        }
+
+        const passportRegex = /^([A-Za-zА-Яа-яЇїІіЄєҐґ]{2}\d{6}|\d{9})$/;
+        if (!passportRegex.test(passport)) {
+            errorText.innerText = "Некоректний формат паспорта! Потрібно: 2 літери і 6 цифр (СВ123456) або 9 цифр (ID-картка).";
+            errorText.style.display = "block";
+            return;
+        }
+
+        const dateStart = new Date(start);
+        const dateEnd = new Date(end);
+        const today = new Date();
+        today.setHours(0,0,0,0);
+
+        if (dateStart < today) {
+            errorText.innerText = "Дата початку збору не може бути в минулому часі!";
+            errorText.style.display = "block";
+            return;
+        }
+        if (dateEnd <= dateStart) {
+            errorText.innerText = "Дата завершення збору повинна бути більшою за дату початку!";
+            errorText.style.display = "block";
+            return;
+        }
+
+        if (hasEventChecked) {
+            const eventDateVal = document.getElementById('event-date').value;
+            const eventSeatsVal = document.getElementById('event-seats').value;
+            const eventLocationVal = document.getElementById('event-location').value.trim();
+            const eventDescVal = document.getElementById('event-desc').value.trim();
+
+            if (!eventDateVal || !eventSeatsVal || !eventLocationVal || !eventDescVal) {
+                errorText.innerText = "Оскільки ви обрали створення заходу, заповніть усі його поля!";
+                errorText.style.display = "block";
+                return;
+            }
+
+            const dateEvent = new Date(eventDateVal);
+            if (dateEvent < dateStart || dateEvent > dateEnd) {
+                errorText.innerText = "Дата волонтерського заходу повинна бути всередині термінів самого проєкту!";
+                errorText.style.display = "block";
+                return;
+            }
+            if (parseInt(eventSeatsVal) < 1) {
+                errorText.innerText = "Кількість місць на захід повинна бути не менше 1!";
+                errorText.style.display = "block";
+                return;
+            }
+        }
+
+        const projectData = {
+            idUser: parseInt(currentUserId),
+            projectName: title,
+            projectDescription: desc,
+            startDate: start,
+            endDate: end,
+            plannedBudget: parseFloat(budget),
+            organizerPassport: passport,
+            documentFileUrl: "uploads/docs/" + fileName,
+            hasEvent: hasEventChecked,
+            eventDescription: hasEventChecked ? document.getElementById('event-desc').value.trim() : "",
+            eventDate: hasEventChecked ? document.getElementById('event-date').value : "",
+            location: hasEventChecked ? document.getElementById('event-location').value.trim() : "",
+            maxSeats: hasEventChecked ? parseInt(document.getElementById('event-seats').value) : 0
+        };
+
+        try {
+            const response = await fetch('https://localhost:7020/api/project/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(projectData)
+            });
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                alert(result.message);
+                window.location.href = 'profile.html';
+            } else {
+                errorText.innerText = result.message;
+                errorText.style.display = "block";
+            }
+        } catch (error) {
+            errorText.innerText = "Немає зв'язку з бекендом!";
+            errorText.style.display = "block";
+        }
+    });
+</script>
+</body>
+</html>

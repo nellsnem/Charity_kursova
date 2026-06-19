@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БО "Єдність" — Авторизація</title>
+    <link rel="stylesheet" href="css/style-auth.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">БО "Єдність"</a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Повернутися на головну</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="auth-page-container">
+        <div class="auth-card">
+            
+            <div class="auth-split login-section">
+                <h2>Вхід</h2>
+                <p class="subtitle">Введіть свої дані для входу в кабінет</p>
+                
+                <form class="auth-form" onsubmit="event.preventDefault();">
+                    <div class="input-group">
+                        <label for="login-phone">Номер телефону</label>
+                        <input type="tel" id="login-phone" placeholder="+380931234567" pattern="^\+380\d{9}$" maxlength="13" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="login-password">Пароль</label>
+                        <input type="password" id="login-password" placeholder="••••••••" required>
+                    </div>
+                    
+                    <button type="button" id="btn-login-submit" class="btn-auth btn-login-submit">УВІЙТИ</button>
+                </form>
+            </div>
+
+            <div class="auth-split register-section">
+                <h2>Реєстрація</h2>
+                <p class="subtitle">Створіть профіль для участі у проєктах фонду</p>
+                
+                <form class="auth-form" onsubmit="event.preventDefault();">
+                    <div class="input-group">
+                        <label for="reg-name">ПІБ (Повне ім'я)</label>
+                        <input type="text" id="reg-name" placeholder="Петренко Петро Петрович" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="reg-phone">Номер телефону</label>
+                        <input type="tel" id="reg-phone" placeholder="+380931234567" pattern="^\+380\d{9}$" maxlength="13" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="reg-password">Пароль</label>
+                        <input type="password" id="reg-password" placeholder="Мінімум 4 символи" minlength="4" required>
+                    </div>
+                    
+                    <button type="button" id="btn-register-submit" class="btn-auth btn-register-submit">ЗАРЕЄСТРУВАТИСЯ</button>
+                </form>
+            </div>
+
+        </div>
+    </main>
+
+    <div style="max-width: 900px; width: 100%; margin: -20px auto 40px auto; padding: 0 20px;">
+        <p id="error-message" style="color: red; font-size: 14px; font-weight: bold; text-align: center; min-height: 24px; background: #ffe6e6; border-radius: 4px; padding: 10px; display: none; border: 1px solid red;"></p>
+    </div>
+
+<script>
+    function showMsg(text) {
+        const el = document.getElementById('error-message');
+        if(text) {
+            el.innerText = text;
+            el.style.display = 'block';
+        } else {
+            el.style.display = 'none';
+        }
+    }
+
+    document.getElementById('btn-login-submit').addEventListener('click', async function(e) {
+        e.preventDefault();
+        const phoneInput = document.getElementById('login-phone').value.trim();
+        const passwordInput = document.getElementById('login-password').value.trim();
+        showMsg("");
+
+        if (!phoneInput || !passwordInput) {
+            showMsg("Будь ласка, заповніть усі поля форми входу!");
+            return;
+        }
+
+        if (!phoneInput.startsWith('+380') || phoneInput.length !== 13) {
+            showMsg("Невірний формат телефону! Формат має бути: +380XXXXXXXXX");
+            return;
+        }
+
+        const loginData = { phoneNumber: phoneInput, password: passwordInput };
+
+        try {
+            const response = await fetch('https://localhost:7020/api/account/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(loginData)
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                localStorage.setItem('userName', result.userName);
+                localStorage.setItem('userId', result.userId);
+                localStorage.setItem('userPhone', phoneInput);
+                alert(`Ласкаво просимо, ${result.userName}!`);
+                window.location.href = 'profile.html'; 
+            } else {
+                showMsg(result.message);
+            }
+        } catch (error) {
+            showMsg("Немає зв'язку з сервером бекенду!");
+        }
+    });
+
+    document.getElementById('btn-register-submit').addEventListener('click', async function(e) {
+        e.preventDefault();
+        const regName = document.getElementById('reg-name').value.trim();
+        const regPhone = document.getElementById('reg-phone').value.trim();
+        const regPassword = document.getElementById('reg-password').value.trim();
+        showMsg("");
+
+        if (!regName || !regPhone || !regPassword) {
+            showMsg("Будь ласка, заповніть усі поля реєстрації!");
+            return;
+        }
+
+        if (regName.split(' ').length < 2) {
+            showMsg("Будь ласка, введіть повне Прізвище та Ім'я!");
+            return;
+        }
+
+        const phoneRegex = /^\+380\d{9}$/;
+        if (!phoneRegex.test(regPhone)) {
+            showMsg("Формат телефону має бути строго міжнародним: +380XXXXXXXXX (13 символів)!");
+            return;
+        }
+
+        if (regPassword.length < 4) {
+            showMsg("Пароль занадто короткий! Має бути не менше 4 символів.");
+            return;
+        }
+
+        const regData = { pib: regName, phoneNumber: regPhone, password: regPassword };
+
+        try {
+            const response = await fetch('https://localhost:7020/api/account/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(regData)
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                alert("Чудово! Ви успішно зареєстровані. Тепер увійдіть через форму входу ліворуч!");
+                document.getElementById('reg-name').value = "";
+                document.getElementById('reg-phone').value = "";
+                document.getElementById('reg-password').value = "";
+            } else {
+                showMsg(result.message);
+            }
+        } catch (error) {
+            showMsg("Немає зв'язку з сервером бекенду!");
+        }
+    });
+</script>
+</body>
+</html>

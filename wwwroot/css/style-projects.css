@@ -1,0 +1,208 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #fcfcfc; 
+    color: #333333;
+    min-height: 100vh;
+}
+
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #007A53;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4a5568;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #007A53;
+}
+
+.projects-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.projects-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #edf2f7;
+    padding-bottom: 15px;
+}
+
+.title-block h2 {
+    font-size: 24px;
+    color: #000;
+    font-weight: bold;
+}
+
+.btn-create-trigger {
+    display: inline-block;
+    background-color: #007A53; 
+    color: #ffffff;
+    text-decoration: none;
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.btn-create-trigger:hover {
+    background-color: #005c3e;
+}
+
+.grid-wrapper {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 350px)); 
+    justify-content: center;
+    gap: 30px;
+    width: 100%;
+}
+
+
+.project-card {
+    background-color: #ffffff;
+    border-radius: 8px; 
+    border: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 420px;
+    overflow: hidden;
+}
+
+.card-body {
+    padding: 25px; 
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-body h3 {
+    font-size: 19px;
+    color: #1a202c;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.card-desc {
+    font-size: 14px;
+    color: #4a5568;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    flex: 1;
+}
+
+.card-status {
+    font-size: 14px;
+    font-weight: bold;
+    color: #007A53;
+    margin-bottom: 15px;
+}
+
+.progress-wrapper {
+    margin-top: 15px;
+}
+
+.progress-container {
+    background-color: #e2e8f0;
+    height: 10px;
+    border-radius: 5px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background-color: #007A53;
+    border-radius: 5px;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #718096;
+    font-weight: 500;
+}
+
+.card-action-block {
+    padding: 0 25px 25px 25px;
+}
+
+.btn-card-donate {
+    display: block;
+    width: 100%;
+    background-color: #ffffff;
+    color: #007A53;
+    border: 1px solid #007A53;
+    text-decoration: none;
+    text-align: center;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-card-donate:hover {
+    background-color: #007A53;
+    color: #ffffff;
+}
+
+@media(max-width: 768px) {
+    .projects-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    .btn-create-trigger {
+        width: 100%;
+        text-align: center;
+    }
+}

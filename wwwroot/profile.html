@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БО "Єдність" — Особистий кабінет</title>
+    <link rel="stylesheet" href="css/style-profile.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <a href="index.html" class="logo-link">БО "Єдність"</a>
+            </div>
+            <div class="page-title">Особистий кабінет користувача</div>
+            <div class="nav-actions" style="display: flex; gap: 15px; align-items: center;">
+                <a href="create-project.html" class="btn-action-green">+ Створити збір</a>
+                <a href="#" id="btn-logout" class="btn-logout">Вихід</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="profile-container">
+        
+        <section class="user-info-card">
+            <div class="user-details">
+                <h2 id="user-name">Завантаження...</h2>
+                <p id="user-phone">Телефон: завантаження...</p>
+            </div>
+        </section>
+
+        <div class="profile-grid">
+            
+            <div class="grid-card">
+                <h3 class="section-title">Моє волонтерство</h3>
+                <p class="section-subtitle">Заходи, до яких ви долучилися як учасник</p>
+                <div class="table-wrapper">
+                  <table class="profile-table">
+                    <thead>
+                        <tr>
+                            <th>Назва проєкту</th>
+                            <th>Дата</th>
+                            <th>Опис заходу</th>
+                            <th>Місце проведення</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody id="my-events-body">
+                        <tr>
+                            <td colspan="5" style="text-align:center; padding:20px;">Завантаження заходів...</td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+            </div>
+
+            <div class="grid-card">
+                <h3 class="section-title">Мої благодійні програми</h3>
+                <p class="section-subtitle">Організовані вами збори та їх поточний статус</p>
+                <div class="table-wrapper">
+                    <table class="profile-table">
+                        <thead>
+                            <tr>
+                                <th>Назва проєкту</th>
+                                <th>Зібрано / Ціль</th>
+                                <th>Статус</th>
+                            </tr>
+                        </thead>
+                        <tbody id="my-projects-body">
+                            <tr>
+                                <td colspan="4" style="text-align:center; padding:20px;">Завантаження зборів...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="grid-card" style="margin-top: 30px; width: 100%;">
+            <h3 class="section-title">Моя благодійність та внески</h3>
+            <p class="section-subtitle">Історія ваших фінансових пожертв на рахунки зборів фонду</p>
+            <div class="table-wrapper">
+                <table class="profile-table">
+                    <thead>
+                        <tr>
+                            <th>Благодійний проєкт / Збір</th>
+                            <th>Дата транзакції</th>
+                            <th>Сума внеску</th>
+                        </tr>
+                    </thead>
+                    <tbody id="my-donations-body">
+                        <tr>
+                            <td colspan="3" style="text-align:center; padding:20px;">Завантаження історії платежів...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+<script>
+    (function() {
+        if (!localStorage.getItem('userId')) {
+            window.location.replace('auth.html');
+        }
+    })();
+    const API = 'https://localhost:7020';
+
+    window.onload = async function() {
+        const savedName   = localStorage.getItem('userName');
+        const savedPhone  = localStorage.getItem('userPhone');
+        const savedUserId = localStorage.getItem('userId');
+
+        if (!savedUserId || !savedName) {
+                window.location.replace('auth.html');
+                return;
+            }
+
+        document.getElementById('user-name').innerText  = savedName;
+        document.getElementById('user-phone').innerText = savedPhone
+            ? `Телефон: ${savedPhone}`
+            : `Авторизований користувач`;
+
+        if (savedUserId) {
+            await loadUserOwnProjects(savedUserId);
+            await loadUserJoinedEvents(savedUserId);
+            await loadUserPersonalDonations(savedUserId); 
+        }
+    };
+
+  async function loadUserJoinedEvents(userId) {
+    const tbody = document.getElementById('my-events-body');
+    try {
+        const response = await fetch(`${API}/api/project/user/${userId}/events`);
+        const events = await response.json();
+
+        if (events.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:30px; font-style:italic;">Ви ще не приєдналися до жодного волонтерського заходу.</td></tr>`;
+            return;
+        }
+        
+        tbody.innerHTML = '';
+        events.forEach(e => {
+            const badgeText = e.status === 'Очікується' ? 'Очікується' : 'Відвідано';
+            
+            const projName = e.projectName || 'Без назви';
+            const loc = e.location || 'Не вказано';
+            const desc = e.eventDescription || 'Немає опису';
+            const dateStr = e.eventDateStr || '';
+
+            const row = `
+                <tr>
+                    <td><strong>${projName}</strong></td>
+                    <td style="white-space: nowrap;">${dateStr}</td>
+                    <td>${desc}</td>
+                    <td>${loc}</td>
+                    <td><span class="badge badge-neutral">${badgeText}</span></td>
+                </tr>`;
+            tbody.insertAdjacentHTML('beforeend', row);
+        });
+    } catch (error) {
+        console.error("Помилка волонтерства:", error);
+        tbody.innerHTML = `<tr><td colspan="5" style="color:red; padding:16px; text-align:center;">Помилка з'єднання з сервером</td></tr>`;
+    }
+}
+    async function loadUserPersonalDonations(userId) {
+        const tbody = document.getElementById('my-donations-body');
+        try {
+            const response = await fetch(`${API}/api/project/user-donations?userId=${userId}`);
+            const donations = await response.json();
+
+            if (donations.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:30px; font-style:italic;">Ви ще не робили внесків на проекти фонду.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = '';
+            donations.forEach(d => {
+                const row = `
+                    <tr>
+                        <td><strong>${d.projectName}</strong></td>
+                        <td style="color: #333; font-size: 13px;">${d.dateStr}</td>
+                        <td><span class="amount-plus" style="color: #000; font-weight: bold;">+ ${d.amount.toLocaleString()} грн</span></td>
+                    </tr>`;
+                tbody.insertAdjacentHTML('beforeend', row);
+            });
+        } catch (error) {
+            console.error("Помилка історії донатів:", error);
+            tbody.innerHTML = `<tr><td colspan="3" style="color:red; padding:16px; text-align:center;">Помилка завантаження платежів</td></tr>`;
+        }
+    }
+
+   async function loadUserOwnProjects(userId)
+    {
+        const tbody = document.getElementById('my-projects-body');
+        try
+        {
+            const response = await fetch(`${API}/api/project/user/${userId}`);
+            const projects = await response.json();
+
+            if (projects.length === 0)
+            {
+                tbody.innerHTML = `<tr><td colspan="3" style="text-align:center; padding:30px; font-style:italic;">Ви ще не створили жодної благодійної програми.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = '';
+            projects.forEach(p =>
+            {
+                const isClosed = p.status === 'Виконаний' || p.status === 'Відхилено';
+
+                let badgeHtml = '';
+                if (p.status === 'Активний')       badgeHtml = `<span class="badge badge-active-green">Активний</span>`;
+                else if (p.status === 'Виконаний') badgeHtml = `<span class="badge badge-completed">Виконаний</span>`;
+                else if (p.status === 'Відхилено') badgeHtml = `<span class="badge badge-rejected">Відхилено</span>`;
+                else                               badgeHtml = `<span class="badge badge-upcoming">На модерації</span>`;
+
+                const percent = p.plannedBudget > 0 ? Math.min(100, (p.collected / p.plannedBudget) * 100).toFixed(0) : 0;
+                const progressHtml = `
+                    <div style="font-size:13px; margin-bottom:4px; font-weight: bold;">
+                        <span>${p.collected.toLocaleString()} грн</span>
+                        <span> / ${p.plannedBudget.toLocaleString()} грн</span>
+                    </div>
+                    <div style="background:#ccc; border: 1px solid #555; height:10px; width:100%;">
+                        <div style="background:#007A53; height:100%; width:${percent}%;"></div>
+                    </div>`;
+
+                let projectNameDisplay = p.projectName;
+                if (p.status !== 'На модерації')
+                {
+                    projectNameDisplay = `<a href="project-details.html?projectId=${p.idProject}" style="color: #000; text-decoration: underline; font-weight: bold;">${p.projectName}</a>`;
+                }
+
+                const row = `
+                    <tr id="project-row-${p.idProject}" ${isClosed ? 'style="opacity:0.6;"' : ''}>
+                        <td>${projectNameDisplay}</td>
+                        <td>${progressHtml}</td>
+                        <td>${badgeHtml}</td>
+                    </tr>`;
+                tbody.insertAdjacentHTML('beforeend', row);
+            });
+        }
+        catch (error)
+        {
+            console.error("Помилка власних проектів:", error);
+            tbody.innerHTML = `<tr><td colspan="3" style="color:red; padding:16px; text-align:center;">Помилка з'єднання</td></tr>`;
+        }
+    }
+
+
+    document.getElementById('btn-logout').addEventListener('click', function(e) {
+        e.preventDefault();
+        localStorage.clear();
+        alert("Ви вийшли з особистого кабінету.");
+        window.location.href = 'auth.html';
+    });
+</script>
+</body>
+</html>

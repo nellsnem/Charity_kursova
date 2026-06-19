@@ -1,0 +1,213 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+    min-height: 100vh;
+}
+
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 2px solid #ccc;
+    padding: 15px 0;
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo-link {
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    color: #000;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+    margin-left: 20px;
+}
+
+.nav-links a:hover {
+    color: #007A53;
+}
+
+.details-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.back-action {
+    margin-bottom: 20px;
+}
+
+.btn-back {
+    text-decoration: underline;
+    color: #333;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.btn-back:hover {
+    color: #007A53;
+}
+
+.details-grid {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.details-main-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #ccc; 
+    padding: 35px;
+    flex: 2;
+    min-width: 600px;
+}
+
+.project-title-block h2 {
+    font-size: 26px;
+    color: #000;
+    margin: 15px 0 10px 0;
+    font-weight: bold;
+}
+
+.project-author {
+    font-size: 14px;
+    color: #007A53;
+    font-weight: bold;
+}
+
+.project-description h3 {
+    font-size: 18px;
+    color: #000;
+    margin-top: 25px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+.project-description p {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.details-side-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #ccc; 
+    padding: 30px;
+    flex: 1;
+    min-width: 350px;
+    height: fit-content;
+    position: sticky;
+    top: 90px;
+}
+
+.details-side-card h3 {
+    font-size: 18px;
+    color: #000;
+    margin-bottom: 20px;
+    font-weight: bold;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+}
+
+.donation-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+}
+
+.form-input {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #000;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #007A53;
+}
+
+.form-row {
+    display: flex;
+    gap: 15px;
+}
+
+.form-row .form-group {
+    flex: 1;
+}
+
+.btn-donate-now {
+    width: 100%;
+    background-color: #007A53;
+    color: white;
+    border: 1px solid #005c3e;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.btn-donate-now:hover {
+    background-color: #005c3e;
+}
+
+.badge {
+    font-size: 11px;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    display: inline-block;
+}
+
+.badge-active {
+    background-color: #e6fffa;
+    color: #00875a;
+    border: 1px solid #00875a;
+}
+
+@media (max-width: 992px) {
+    .details-grid {
+        flex-direction: column;
+    }
+    .details-main-card, .details-side-card {
+        min-width: 100%;
+    }
+}

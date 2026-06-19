@@ -1,0 +1,334 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #ffffff;
+    color: #333333;
+}
+
+ 
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+}
+
+.logo {
+    font-size: 20px;
+    font-weight: 700;
+    color: #007A53;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #4a5568;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: #007A53;
+}
+
+.btn-top-cabinet {
+    background-color: #007A53;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 9px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.btn-top-cabinet:hover {
+    background-color: #005c3e;
+}
+
+
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.50), rgba(0,0,0,0.50)),
+                url('https://voices.org.ua/wp-content/uploads/2022/05/received_740158253805936.jpeg') no-repeat center center / cover;
+    height: 380px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #ffffff;
+    padding: 0 20px;
+}
+
+.hero-content h1 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.hero-content p {
+    font-size: 16px;
+    opacity: 0.9;
+    max-width: 560px;
+    margin: 0 auto 22px auto;
+    line-height: 1.6;
+}
+
+.btn-hero {
+    display: inline-block;
+    background-color: #007A53;
+    color: #ffffff;
+    text-decoration: none;
+    padding: 11px 26px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.btn-hero:hover {
+    background-color: #005c3e;
+}
+
+
+.section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.section-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 20px;
+}
+
+.about-section {
+    padding: 55px 20px;
+    background-color: #f7fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.about-text {
+    font-size: 15px;
+    color: #4a5568;
+    line-height: 1.8;
+    max-width: 760px;
+    margin-bottom: 35px;
+}
+
+.stats-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 20px 30px;
+    min-width: 160px;
+    text-align: center;
+}
+
+.stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    color: #007A53;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: #718096;
+    margin-top: 4px;
+}
+
+
+.projects-section {
+    padding: 55px 20px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.projects-grid {
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.project-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-content {
+    padding: 22px 22px 15px 22px;
+}
+
+.project-card h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 10px;
+}
+
+.card-desc {
+    font-size: 14px;
+    color: #4a5568;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.progress-wrapper {
+    margin-top: 10px;
+}
+
+.progress-container {
+    background-color: #e2e8f0;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.progress-fill {
+    background-color: #007A53;
+    height: 100%;
+    border-radius: 4px;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #718096;
+}
+
+.card-action {
+    padding: 0 22px 22px 22px;
+}
+
+.btn-card-more {
+    display: block;
+    background-color: #ffffff;
+    color: #007A53;
+    border: 1px solid #007A53;
+    text-decoration: none;
+    text-align: center;
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 6px;
+}
+
+.btn-card-more:hover {
+    background-color: #007A53;
+    color: #ffffff;
+}
+
+.btn-all-projects {
+    display: inline-block;
+    color: #007A53;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1px solid #007A53;
+    padding: 10px 24px;
+    border-radius: 6px;
+}
+
+.btn-all-projects:hover {
+    background-color: #007A53;
+    color: #ffffff;
+}
+
+
+.how-section {
+    padding: 55px 20px;
+    background-color: #f7fafc;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.steps-row {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.step-box {
+    flex: 1;
+    min-width: 220px;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 24px;
+}
+
+.step-num {
+    width: 36px;
+    height: 36px;
+    background-color: #007A53;
+    color: #ffffff;
+    border-radius: 50%;
+    font-size: 16px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.step-box h4 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a202c;
+    margin-bottom: 8px;
+}
+
+.step-box p {
+    font-size: 14px;
+    color: #718096;
+    line-height: 1.6;
+}
+
+
+.footer {
+    background-color: #2d3748;
+    color: #a0aec0;
+    padding: 20px;
+    text-align: center;
+    font-size: 13px;
+}
+
+
+@media (max-width: 768px) {
+    .hero-content h1 { font-size: 30px; }
+    .stats-row, .projects-grid, .steps-row { flex-direction: column; }
+    .navbar-container { flex-wrap: wrap; gap: 10px; }
+}

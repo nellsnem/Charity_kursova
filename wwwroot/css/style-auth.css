@@ -1,0 +1,166 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background-color: #f4f4f4;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 2px solid #ccc;
+    padding: 15px 0;
+}
+
+.navbar-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.logo-link {
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+    color: #000;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #333;
+    font-size: 15px;
+}
+
+.nav-links a:hover {
+    color: #007A53;
+}
+
+
+.auth-page-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.auth-card {
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    border-top: 4px solid #007A53;
+    display: flex;
+    max-width: 900px;
+    width: 100%;
+}
+
+.auth-split {
+    flex: 1;
+    padding: 40px;
+}
+
+.login-section {
+    border-right: 1px solid #ccc;
+    background-color: #ffffff;
+}
+
+.register-section {
+    background-color: #fafafa;
+}
+
+.auth-split h2 {
+    font-size: 24px;
+    color: #000;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 30px;
+}
+
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.input-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+}
+
+.input-group input {
+    padding: 10px;
+    font-size: 14px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    background-color: #ffffff;
+    color: #000;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #007A53;
+}
+
+
+.btn-auth {
+    border: none;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    color: #ffffff;
+    margin-top: 10px;
+}
+
+.btn-login-submit {
+    background-color: #007A53;
+    border: 1px solid #005c3e;
+}
+
+.btn-login-submit:hover {
+    background-color: #005c3e;
+}
+
+.btn-register-submit {
+    background-color: #333;
+    border: 1px solid #000;
+}
+
+.btn-register-submit:hover {
+    background-color: #000;
+}
+
+@media (max-width: 768px) {
+    .auth-card {
+        flex-direction: column;
+    }
+    .login-section {
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+    }
+}

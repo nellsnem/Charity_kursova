@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель Адміністратора</title>
+    <link rel="stylesheet" href="css/style-admin.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                Панель Адміністратора — БО "Єдність"
+            </div>
+            <div class="nav-actions">
+                <a href="index.html" class="btn-logout">Вихід з адмінки</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-container">
+        
+        <section class="admin-card">
+            <div class="card-header-admin">
+                <h2>Звітність та аналітика фонду</h2>
+            </div>
+
+            <div class="analytics-grid">
+                <div class="stat-report-box">
+                    <div class="stat-info">
+                        <h4>Загальний фінансовий обіг</h4>
+                        <p class="stat-num" id="stat-money">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-report-box">
+                    <div class="stat-info">
+                        <h4>Активні збори фонду</h4>
+                        <p class="stat-num" id="stat-active">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-report-box">
+                    <div class="stat-info">
+                        <h4>Успішно виконані проєкти</h4>
+                        <p class="stat-num" id="stat-completed">0</p>
+                    </div>
+                </div>
+
+                <div class="stat-report-box">
+                    <div class="stat-info">
+                        <h4>Залучено волонтерів</h4>
+                        <p class="stat-num" id="stat-volunteers">0</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="admin-card text-margin">
+            <div class="card-header-admin">
+                <h2>Заявки на модерацію проєктів</h2>
+                <p class="subtitle">Нові збори, які потребують перевірки документів перед публікацією</p>
+            </div>
+            
+            <div class="table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Назва проєкту</th>
+                            <th>Організатор</th>
+                            <th>Бюджет</th>
+                            <th>Документи</th>
+                            <th>Дії адміна</th>
+                        </tr>
+                    </thead>
+                    <tbody id="moderation-table-body">
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 20px;">Завантаження заявок з бази даних...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+<script>
+    window.onload = function() {
+        loadModerationQueue();
+        loadAdminStatistics(); 
+    };
+
+    async function loadAdminStatistics() {
+        try {
+            const response = await fetch('https://localhost:7020/api/admin/statistics');
+            if (!response.ok) throw new Error("Помилка серверу");
+            const stats = await response.json();
+            
+            if (stats.success) {
+                document.getElementById('stat-money').innerText = stats.totalMoney.toLocaleString() + ' грн';
+                document.getElementById('stat-active').innerText = stats.activeProjects;
+                document.getElementById('stat-completed').innerText = stats.completedProjects;
+                document.getElementById('stat-volunteers').innerText = stats.totalVolunteers;
+            }
+        } catch (error) {
+            console.error("Помилка звітів:", error);
+            const errs = document.querySelectorAll('.stat-num');
+            errs.forEach(e => e.innerText = "Помилка");
+        }
+    }
+
+    async function loadModerationQueue() {
+        const tbody = document.getElementById('moderation-table-body');
+        tbody.innerHTML = "";
+
+        try {
+            const response = await fetch('https://localhost:7020/api/project/moderation');
+            const queue = await response.json();
+
+            if (queue.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; font-weight: bold; padding: 40px;">Усі заявки розібрано.</td></tr>`;
+                return;
+            }
+
+            queue.forEach(item => {
+                const row = `
+                    <tr>
+                        <td><strong>${item.projectName}</strong></td>
+                        <td>${item.pib} (Паспорт: ${item.organizerPassport})</td>
+                        <td>${item.plannedBudget.toLocaleString()} грн</td>
+                        <td><a href="#" class="btn-link-doc" onclick="alert('Відкриття: ${item.documentFileUrl}')">Переглянути</a></td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn-admin-approve" onclick="updateProjectStatus(${item.idProject}, 'Активний')">Схвалити</button>
+                                <button class="btn-admin-reject" onclick="updateProjectStatus(${item.idProject}, 'Відхилено')">Відхилити</button>
+                            </div>
+                        </td>
+                    </tr>`;
+                tbody.insertAdjacentHTML('beforeend', row);
+            });
+        } catch (error) {
+            tbody.innerHTML = `<tr><td colspan="5" style="color: red; text-align: center;">Помилка зв'язку з C# сервером</td></tr>`;
+        }
+    }
+
+    async function updateProjectStatus(projectId, newStatus) {
+        try {
+            const response = await fetch('https://localhost:7020/api/project/update-status', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ projectId: projectId, status: newStatus })
+            });
+            const result = await response.json();
+            if (response.ok && result.success) {
+                alert(result.message);
+                loadModerationQueue(); 
+                loadAdminStatistics(); 
+            }
+        } catch (error) { alert("Не вдалося оновити статус."); }
+    }
+</script>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>БО "Єдність" — Проєкти</title>
+    <link rel="stylesheet" href="css/style-projects.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                БО "Єдність"
+            </div>
+            <nav class="nav-links">
+                <a href="index.html">Головна</a>
+                <a href="projects.html" class="active">Усі проєкти</a>
+                <a href="profile.html">Мій кабінет</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="projects-container">
+        
+        <div class="projects-header">
+            <div class="title-block">
+                <h2>Благодійні проєкти організації</h2>
+            </div>
+            <div class="action-block">
+                <a href="create-project.html" class="btn-create-trigger">+ Створити новий проект</a>
+            </div>
+        </div>
+
+        <div class="grid-wrapper">
+            <section class="projects-grid">
+                <div style="text-align: center; grid-column: 1/-1; padding: 20px; color: #333;">
+                    Завантаження благодійних зборів з бази даних...
+                </div>
+            </section>
+        </div>
+    </main>
+
+<script>
+    window.onload = function() {
+        loadActiveProjects();
+        secureProfileLinks();
+    };
+
+    function secureProfileLinks() {
+        if (!localStorage.getItem('userId')) {
+            document.querySelectorAll('a[href="profile.html"]').forEach(link => {
+                link.href = 'auth.html';
+            });
+        }
+    }
+
+    async function loadActiveProjects() {
+        const projectsContainer = document.querySelector('.projects-grid');
+        
+        try {
+            const response = await fetch('https://localhost:7020/api/project/active');
+            const projects = await response.json();
+
+            if (projects.length === 0) {
+                projectsContainer.innerHTML = `
+                    <div style="text-align: center; grid-column: 1/-1; padding: 40px; color: #333; border: 1px solid #444;">
+                        Наразі немає активних благодійних зборів. Всі проєкти успішно завершено!
+                    </div>`;
+                return;
+            }
+
+            projectsContainer.innerHTML = "";
+
+            projects.forEach(p => {
+                const cardHtml = `
+                    <div class="project-card">
+                        <div class="card-body">
+                            <h3>${p.projectName}</h3>
+                            <p class="card-desc">${p.projectDescription}</p>
+                            <p class="card-status">Статус: Активний</p>
+                            
+                            <div class="progress-wrapper">
+                                <div class="progress-container">
+                                    <div id="progress-fill-${p.idProject}" class="progress-fill" style="width: 0%; transition: width 0.5s ease;"></div>
+                                </div>
+                                <div class="progress-text">
+                                    <span>Зібрано: <strong id="collected-text-${p.idProject}">0 грн</strong></span>
+                                    <span>Ціль: ${p.plannedBudget.toLocaleString()} грн</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-action-block">
+                            <a href="project-details.html?projectId=${p.idProject}" class="btn-card-donate">Підтримати</a>
+                        </div>
+                    </div>`;
+                projectsContainer.insertAdjacentHTML('beforeend', cardHtml);
+
+                fetchAndRenderProgress(p.idProject, p.plannedBudget);
+            });
+
+        } catch (error) {
+            console.error("Помилка завантаження активних проєктів:", error);
+            projectsContainer.innerHTML = `<p style="color: red; font-weight: bold; text-align: center; grid-column: 1/-1; padding: 20px; border: 1px solid red;">Не вдалося завантажити проєкти. Перевірте, чи запустили ви бекенд у Visual Studio.</p>`;
+        }
+    }
+
+    async function fetchAndRenderProgress(projectId, plannedBudget) {
+        try {
+            const res = await fetch(`https://localhost:7020/api/project/${projectId}/donations-sum`);
+            if (!res.ok) return;
+
+            const data = await res.json();
+            const collected = data.totalAmount || 0;
+
+            const textElement = document.getElementById(`collected-text-${projectId}`);
+            if (textElement) {
+                textElement.innerText = `${collected.toLocaleString()} грн`;
+            }
+
+            if (plannedBudget > 0) {
+                let percent = (collected / plannedBudget) * 100;
+                if (percent > 100) percent = 100; 
+
+                const fillElement = document.getElementById(`progress-fill-${projectId}`);
+                if (fillElement) {
+                    fillElement.style.width = `${percent}%`;
+                }
+            }
+        } catch (err) {
+            console.error(`Помилка підрахунку суми для проєкту №${projectId}:`, err);
+        }
+    }
+</script>
+</body>
+</html>

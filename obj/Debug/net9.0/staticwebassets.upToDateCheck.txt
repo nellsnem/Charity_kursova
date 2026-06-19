@@ -1,0 +1,28 @@
+wwwroot\css\main.css
+wwwroot\profile.html
+wwwroot\projects.html
+wwwroot\index.html
+wwwroot\admin.html
+wwwroot\css\style-details.css
+wwwroot\css\style-create.css
+wwwroot\css\style-auth.css
+wwwroot\css\style-admin.css
+wwwroot\css\style-profile.css
+wwwroot\css\style-projects.css
+wwwroot\create-project.html
+wwwroot\auth.html
+wwwroot\project-details.html
+C:\C# project\CharityUnityAPI\wwwroot\auth.html
+C:\C# project\CharityUnityAPI\wwwroot\css\style-auth.css
+C:\C# project\CharityUnityAPI\wwwroot\css\style-create.css
+C:\C# project\CharityUnityAPI\wwwroot\index.html
+C:\C# project\CharityUnityAPI\wwwroot\admin.html
+C:\C# project\CharityUnityAPI\wwwroot\project-details.html
+C:\C# project\CharityUnityAPI\wwwroot\css\style-projects.css
+C:\C# project\CharityUnityAPI\wwwroot\css\style-details.css
+C:\C# project\CharityUnityAPI\wwwroot\css\style-admin.css
+C:\C# project\CharityUnityAPI\wwwroot\css\main.css
+C:\C# project\CharityUnityAPI\wwwroot\css\style-profile.css
+C:\C# project\CharityUnityAPI\wwwroot\create-project.html
+C:\C# project\CharityUnityAPI\wwwroot\projects.html
+C:\C# project\CharityUnityAPI\wwwroot\profile.html
